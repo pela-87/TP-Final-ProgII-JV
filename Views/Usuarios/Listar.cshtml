@@ -1,0 +1,168 @@
+@using SitioUsuarios.Helpers
+
+@model List<SitioUsuarios.Models.Usuario>
+@{
+    ViewData["Title"] = "Listado de Usuarios";
+    var accesos = ViewBag.AccesosDisponibles as List<SitioUsuarios.Models.Acceso>;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col s12">
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-title indigo-text text-darken-2">
+                        <i class="material-icons left">list</i>
+                        Listado de Usuarios
+                    </span>
+                    <form method="get" action="/Usuarios/Listar">
+                        <div class="row">
+                            <div class="input-field col s12 m8">
+                                <i class="material-icons prefix">search</i>
+                                <input type="text" name="busqueda" id="busqueda" placeholder="Buscar por usuario, nombre o email..." value="@ViewBag.Busqueda">
+                                <label for="busqueda">Buscar</label>
+                            </div>
+                            <div class="col s12 m4">
+                                <button type="submit" class="btn waves-effect waves-light indigo darken-2" style="margin-top: 20px;">
+                                    <i class="material-icons left">search</i>Buscar
+                                </button>
+                                @if (!string.IsNullOrEmpty(ViewBag.Busqueda))
+                                {
+                                        <a href="/Usuarios/Listar" class="btn waves-effect waves-light grey" style="margin-top: 20px; margin-left: 10px;">
+                                        <i class="material-icons left">clear</i>Limpiar
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </form>
+                                        
+                    <table class="highlight responsive-table">
+                        <thead>
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                @if (accesos != null)
+                                {
+                                    foreach (var acceso in accesos)
+                                    {
+                                        <th class="center-align">@acceso.AccesoDescripcion</th>
+                                    }
+                                }
+                                <th class="center-align">Única</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                foreach (var usuario in Model)
+                                {
+                                    <tr>
+                                        <td>@usuario.UsuarioLogin</td>
+                                        <td>@usuario.UsuarioNombre</td>
+                                        <td>@usuario.UsuarioMail</td>
+                                        
+                                        @if (accesos != null)
+                                        {
+                                            foreach (var acceso in accesos)
+                                            {
+                                                var tieneAcceso = ReflectionHelper.ObtenerBoolPorColumna(usuario, acceso.ColumnaHabilitado);
+                                                <td class="center-align">
+                                                    @if (tieneAcceso)
+                                                    {
+                                                        <i class="material-icons green-text">check_circle</i>
+                                                    }
+                                                    else
+                                                    {
+                                                        <i class="material-icons red-text">cancel</i>
+                                                    }
+                                                </td>
+                                            }
+                                        }
+                                        <td class="center-align">
+                                            @if (usuario.EsUnica == true)
+                                            {
+                                                <i class="material-icons green-text">check_circle</i>
+                                            }
+                                            else
+                                            {
+                                                <i class="material-icons red-text">cancel</i>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="100" class="center-align">
+                                        <i class="material-icons medium grey-text">inbox</i>
+                                        <p class="grey-text">No se encontraron usuarios</p>
+                                    </td>
+											 
+									 
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    @if (ViewBag.TotalPaginas > 1)
+                    {
+                        <ul class="pagination center-align">
+                        @if (ViewBag.PaginaActual > 1)
+                        {
+                            <li class="waves-effect">
+                                <a href="/Usuarios/Listar?busqueda=@ViewBag.Busqueda&pagina=@(ViewBag.PaginaActual - 1)">
+                                    <i class="material-icons">chevron_left</i>
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="disabled">
+                                <a href="#!"><i class="material-icons">chevron_left</i></a>
+                            </li>
+                        }
+
+                        @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                        {
+                            if (i == ViewBag.PaginaActual)
+                            {
+                                 <li class="active indigo darken-2"><a href="#!">@i</a></li>
+                            }
+                            else
+                            {
+                                <li class="waves-effect">
+                                    <a href="/Usuarios/Listar?busqueda=@ViewBag.Busqueda&pagina=@i">@i</a>
+                                </li>
+                            }
+                        }
+
+                        @if (ViewBag.PaginaActual < ViewBag.TotalPaginas)
+                        {
+                            <li class="waves-effect">
+                                <a href="/Usuarios/Listar?busqueda=@ViewBag.Busqueda&pagina=@(ViewBag.PaginaActual + 1)">
+                                    <i class="material-icons">chevron_right</i>
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="disabled">
+                                <a href="#!"><i class="material-icons">chevron_right</i></a>
+                            </li>
+                        }
+                        </ul>
+                    }
+
+                    @if (Model != null && Model.Any())
+                    {
+                            <p class="center-align grey-text">
+                                Mostrando @Model.Count usuarios - Página @ViewBag.PaginaActual de @ViewBag.TotalPaginas
+                            </p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>   

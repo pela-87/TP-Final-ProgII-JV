@@ -1,0 +1,456 @@
+/* Reset y estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Header con imagen */
+.header-image-container {
+    background: linear-gradient(135deg, #5e35b1 0%, #3949ab 100%);
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-logo {
+    max-width: 300px;
+    height: auto;
+}
+
+/* Navegación */
+nav {
+    background: linear-gradient(135deg, #5e35b1 0%, #3949ab 100%) !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav ul li a {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a i.material-icons {
+    margin-right: 5px;
+}
+
+.dropdown-content li > a {
+    color: #5e35b1;
+}
+
+/* Main Content */
+main {
+    padding: 30px 0;
+    min-height: calc(100vh - 200px);
+}
+
+/* Login */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #5e35b1 0%, #3949ab 100%);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.login-box {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.login-logo {
+    max-width: 245px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    cursor: pointer;
+    color: #5e35b1;
+    user-select: none;
+}
+
+.toggle-password:hover {
+    color: #3949ab;
+}
+
+/* Cards */
+.card {
+    border-radius: 8px;
+    overflow: visible !important;
+}
+
+.card-content {
+    overflow: visible !important;
+}
+
+.card.hoverable:hover {
+    box-shadow: 0 8px 17px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.card-panel {
+    border-radius: 8px;
+}
+
+/* Botones personalizados */
+.btn, .btn-large, .btn-small {
+    border-radius: 4px;
+    text-transform: none;
+    font-weight: 500;
+}
+
+.btn i.material-icons {
+    font-size: 1.2rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
+.btn:focus,
+.btn-large:focus,
+.btn-small:focus {
+    background-color: #3949ab;
+}
+
+/* Inputs */
+.input-field {
+    margin-top: 20px;
+}
+
+.input-field .prefix {
+    color: #5e35b1;
+}
+
+.input-field .prefix.active {
+    color: #3949ab;
+}
+
+input:not([type]):focus:not([readonly]),
+input[type=text]:not(.browser-default):focus:not([readonly]),
+input[type=password]:not(.browser-default):focus:not([readonly]),
+input[type=email]:not(.browser-default):focus:not([readonly]),
+textarea.materialize-textarea:focus:not([readonly]) {
+    border-bottom: 1px solid #5e35b1;
+    box-shadow: 0 1px 0 0 #5e35b1;
+    outline: none;
+}
+
+input:not([type]):focus:not([readonly]) + label,
+input[type=text]:not(.browser-default):focus:not([readonly]) + label,
+input[type=password]:not(.browser-default):focus:not([readonly]) + label,
+input[type=email]:not(.browser-default):focus:not([readonly]) + label,
+textarea.materialize-textarea:focus:not([readonly]) + label {
+    color: #5e35b1;
+}
+
+/* Checkboxes */
+[type="checkbox"].filled-in:checked + span:not(.lever):after {
+    border: 2px solid #5e35b1;
+    background-color: #5e35b1;
+}
+
+.sitiosAcceso {
+    margin-top: 3% !important;
+}
+
+.checkSitios input:checked + span {
+    color: #000;
+}
+
+/* Select - FIX PARA DROPDOWN FLOTANTE */
+.select-wrapper {
+    overflow: visible !important;
+}
+
+.select-wrapper input.select-dropdown {
+    width: 100% !important;
+}
+
+.select-wrapper input.select-dropdown:focus {
+    border-bottom: 1px solid #5e35b1;
+}
+
+.select-wrapper + .dropdown-content {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.dropdown-content {
+    position: absolute !important;
+    z-index: 9999 !important;
+    max-height: 300px !important;
+    overflow-y: auto !important;
+}
+
+.dropdown-content li > a,
+.dropdown-content li > span {
+    color: #5e35b1;
+}
+
+.select-margin {
+    margin-top: 30px;
+}
+
+/* Cards de notificación */
+.card-advertencia {
+    background-color: #fff9c4;
+    padding: 20px;
+    border-radius: 4px;
+    border-left: 4px solid #f57f17;
+}
+
+.card-advertencia i {
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.card-info {
+    background-color: #e3f2fd;
+    padding: 20px;
+    border-radius: 4px;
+    border-left: 4px solid #1976d2;
+}
+
+.card-info i {
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+/* Grupos de accesos */
+.acceso-grupo {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+.acceso-checkbox-item {
+    margin-bottom: 8px;
+}
+
+/* Tablas */
+table.striped > tbody > tr:nth-child(odd) {
+    background-color: #f5f5f5;
+}
+
+table.highlight > tbody > tr:hover {
+    background-color: #e3f2fd;
+}
+
+.responsive-table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.icon-check {
+    color: #4caf50;
+}
+
+.icon-cross {
+    color: #f44336;
+}
+
+/* Paginación */
+.pagination li.active {
+    background-color: #5e35b1;
+}
+
+.pagination li a {
+    color: #5e35b1;
+}
+
+.pagination li.active a {
+    color: #fff;
+}
+
+/* Toasts */
+.toast {
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+/* Sidenav */
+.sidenav {
+    background-color: #fff;
+}
+
+.sidenav .user-view {
+    padding: 32px 32px 0;
+}
+
+.sidenav li > a {
+    display: flex;
+    align-items: center;
+}
+
+.sidenav li > a > i.material-icons {
+    margin-right: 32px;
+}
+
+/* Badges */
+.badge {
+    border-radius: 12px;
+}
+
+.badge.new {
+    background-color: #5e35b1;
+}
+
+/* Chips */
+.chip {
+    border-radius: 16px;
+}
+
+/* Modal */
+.modal {
+    border-radius: 8px;
+}
+
+/* Collection */
+.collection {
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.collection .collection-item.active {
+    background-color: #5e35b1;
+}
+
+/* Utilidades */
+.mt-10 { margin-top: 10px; }
+.mt-20 { margin-top: 20px; }
+.mt-30 { margin-top: 30px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+
+/* Vistas específicas */
+.search-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.sitios-panel {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.form-section {
+    margin: 30px 0;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 8px;
+    border-left: 4px solid #5e35b1;
+}
+
+.form-section-title {
+    color: #5e35b1;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.card-dashboard {
+    transition: all 0.3s ease;
+}
+
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Ajustes generales */
+.container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Responsive */
+@media only screen and (max-width: 992px) {
+    .header-logo {
+        max-width: 200px;
+    }
+    
+    nav .brand-logo {
+        font-size: 1.5rem;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .header-logo {
+        max-width: 150px;
+    }
+    
+    .login-logo {
+        max-width: 180px;
+    }
+    
+    .card-panel h4 {
+        font-size: 1.5rem;
+    }
+    
+    .btn-large {
+        padding: 0 1.5rem;
+        height: 48px;
+        line-height: 48px;
+    }
+
+    .card-advertencia,
+    .card-info {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    .acceso-grupo {
+        margin-bottom: 15px;
+    }
+}
+
+/* Print styles */
+@media print {
+    nav, .sidenav, .btn, .fab {
+        display: none;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: none;
+    }
+}

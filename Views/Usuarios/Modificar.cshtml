@@ -1,0 +1,241 @@
+@model SitioUsuarios.Models.UsuarioViewModel
+@{
+    ViewData["Title"] = "Modificar Usuario";
+}
+
+<div class="container" style="margin-top: 40px;">
+    <div class="row">
+        <div class="col s12 m10 offset-m1 l8 offset-l2">
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-title indigo-text text-darken-2">
+                        <i class="material-icons left">edit</i>
+                        Modificar Usuario
+                    </span>
+                    <div class="row select-margin">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix">account_circle</i>
+                            <select id="selectUsuario">
+                                <option value="">-- Seleccione un usuario --</option>
+                                @foreach(var usuario in Model.Usuarios)
+                                {
+                                    <option value="@usuario.UsuarioLogin">@usuario.UsuarioLogin - @usuario.UsuarioNombre</option>
+                                }
+                            </select>
+                            <label>Seleccione Usuario</label>
+                        </div>
+                    </div>
+
+                    <form id="formModificar" style="display:none;">
+                        <input type="hidden" id="us_login" />
+
+                        <div class="row select-margin">
+                            <div class="input-field col s12 m6">
+                                <i class="material-icons prefix">badge</i>
+                                <input id="denominacion" type="text" required>
+                                <label for="denominacion">Nombre y Apellido</label>
+                            </div>
+
+                            <div class="input-field col s12 m6">
+                                <i class="material-icons prefix">email</i>
+                                <input id="mail" type="email">
+                                <label for="mail">Email</label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col s12">
+                                <div class="card-panel grey lighten-4">
+                                    <h6 class="indigo-text"><i class="material-icons left">apps</i>Acceso a Sitios</h6>
+                                    <div id="accesosContainer" class="sitiosAcceso"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col s12">
+                                <label>
+                                    <input type="checkbox" id="esUnica" class="filled-in">
+                                    <span>Única</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col s12 center-align">
+                                <button type="submit" class="btn waves-effect waves-light orange darken-2 btn-large">
+                                    <i class="material-icons left">save</i>Guardar Cambios
+                                </button>
+                                <button type="button" class="btn waves-effect waves-light grey" onclick="FormModificar.cancelar()">
+                                    <i class="material-icons left">cancel</i>Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var FormModificar = {
+            gruposDisponibles: @Html.Raw(Json.Serialize(Model.Grupos)),
+            contadorCheckbox: 0,
+            
+            init: function() {
+                Utils.initSelects();
+                this.bindEvents();
+            },
+
+            bindEvents: function() {
+                var self = this;
+
+                document.getElementById('selectUsuario').addEventListener('change', function() {
+                    self.cargarUsuario(this.value);
+                });
+
+                document.getElementById('formModificar').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    self.guardarCambios();
+                });
+            },
+            
+
+            cargarUsuario: function(login) {
+                var self = this;
+
+                if (!login) {
+                    document.getElementById('formModificar').style.display = 'none';
+                    return;
+                }
+
+                Usuarios.obtener(login, function(data) {
+                    document.getElementById('formModificar').reset();
+
+                    document.getElementById('us_login').value = data.usuario.usuarioLogin;
+                    document.getElementById('denominacion').value = data.usuario.usuarioNombre;
+                    document.getElementById('mail').value = data.usuario.usuarioMail || '';
+                    document.getElementById('esUnica').checked = data.usuario.esUnica;
+
+                    self.contadorCheckbox = 0;
+                    self.mostrarAccesos(data.accesos);
+
+                    setTimeout(function() {
+                        M.updateTextFields();
+                    }, 100);
+
+                    document.getElementById('formModificar').style.display = 'block';
+                });
+            },
+
+            mostrarAccesos: function(accesos) {
+                var container = document.getElementById('accesosContainer');
+                container.innerHTML = '';
+
+                // Agrupar accesos por columna de grupo (igual que en Alta)
+                var grupos = {};
+                for (var i = 0; i < accesos.length; i++) {
+                    var acc = accesos[i];
+                    if (!grupos[acc.columnaGrupo]) {
+                        grupos[acc.columnaGrupo] = [];
+                    }
+                    grupos[acc.columnaGrupo].push(acc);
+                }
+                // Crear cada grupo de accesos
+                for (var colGrupo in grupos) {
+                    var sitios = grupos[colGrupo];
+                    this.crearGrupoAcceso(container, colGrupo, sitios);
+                }
+
+                setTimeout(function() {
+                    Utils.initSelects();
+                }, 100);
+            },
+
+            crearGrupoAcceso: function(container, colGrupo, sitios) {
+                var fila = document.createElement('div');
+                fila.className = 'acceso-grupo';
+
+                var row = document.createElement('div');
+                row.className = 'row';
+
+                // Columna de checkboxes
+                var colChecks = document.createElement('div');
+                colChecks.className = 'col s12 m6';
+
+                for (var i = 0; i < sitios.length; i++) {
+                    var sitio = sitios[i];
+                    var div = document.createElement('div');
+                    div.className = 'acceso-checkbox-item';
+
+                    this.contadorCheckbox++;
+                    var idUnico = 'chk_mod_' + this.contadorCheckbox;
+                    var marcado = sitio.usuarioTieneAcceso ? 'checked' : '';
+                    div.innerHTML =
+                        '<label>' +
+                            '<input type="checkbox" ' +
+                                   'id="' + idUnico + '" ' +
+                                   'data-columna-habilitado="' + sitio.columnaHabilitado + '" ' +
+                                   'data-columna-grupo="' + sitio.columnaGrupo + '" ' +
+                                   'class="filled-in acceso-checkbox" ' +
+                                   'data-grupo-select="select_mod_' + colGrupo + '" ' + marcado + '>' +
+                            '<span>' + sitio.descripcion + '</span>' +
+                        '</label>';
+
+                    colChecks.appendChild(div);
+                }
+
+                // Columna del select
+                var colSelect = document.createElement('div');
+                colSelect.className = 'input-field col s12 m6';
+
+                var opcionesHtml = '<option value="0">-- Seleccione Grupo --</option>';
+                var grupoSeleccionado = sitios[0].grupoAsignado;
+
+                for (var j = 0; j < this.gruposDisponibles.length; j++) {
+                    var grp = this.gruposDisponibles[j];
+                    var sel = grp.grupoId === grupoSeleccionado ? 'selected' : '';
+                    opcionesHtml += '<option value="' + grp.grupoId + '" ' + sel + '>' + grp.grupoDescripcion + '</option>';
+                }
+
+                var nombres = sitios.map(function(s) { return s.descripcion; }).join(' / ');
+
+                colSelect.innerHTML =
+                    '<select id="select_mod_' + colGrupo + '" data-columna-grupo="' + colGrupo + '">' +
+                        opcionesHtml +
+                    '</select>' +
+                    '<label>Grupo para ' + nombres + '</label>';
+
+                row.appendChild(colChecks);
+                row.appendChild(colSelect);
+                fila.appendChild(row);
+                container.appendChild(fila);
+            },
+
+            guardarCambios: function() {
+                var datos = {
+                    UsuarioLogin: document.getElementById('us_login').value,
+                    UsuarioNombre: document.getElementById('denominacion').value.trim(),
+                    UsuarioMail: document.getElementById('mail').value.trim(),
+                    EsUnica: document.getElementById('esUnica').checked,
+                    Accesos: Usuarios.recolectarAccesos()
+                };
+                Usuarios.actualizar(datos);
+            },
+
+            cancelar: function() {
+                document.getElementById('selectUsuario').value = '';
+                document.getElementById('formModificar').style.display = 'none';
+                document.getElementById('formModificar').reset();
+                Utils.initSelects();
+                M.updateTextFields();
+            }
+        };        
+
+        document.addEventListener('DOMContentLoaded', function() {
+            FormModificar.init();
+        });
+    </script>
+}

@@ -1,0 +1,99 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Gestión de Usuarios</title>
+        
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="~/css/estilos.css" />
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-box card">
+            <div class="card-content">                
+                <div class="center-align">                    
+                    <img src="~/Img/Unica_transp_azul.png" alt="Logo" class="login-logo" /> 
+                </div>
+                
+                <h5 class="center-align indigo-text text-darken-2">Iniciar Sesión</h5>
+                
+                <form id="loginForm">
+                    <div class="input-field">
+                        <i class="material-icons prefix indigo-text">person</i>
+                        <input id="usuario" name="usuario" type="text" required>
+                        <label for="usuario">Usuario</label>
+                    </div>
+                    <div class="input-field">
+                        <i class="material-icons prefix indigo-text">lock</i>
+                        <input id="clave" name="clave" type="password" required>
+                        <label for="clave">Contraseña</label>
+                        <i class="material-icons suffix toggle-password" id="togglePassword">visibility_off</i>
+                    </div>
+                    <div id="mensaje-error" class="card-panel red lighten-4 red-text text-darken-4" style="display:none;">
+                        <i class="material-icons left">error</i>
+                        Usuario o contraseña incorrectos
+                    </div>
+                    <div class="center-align" style="margin-top: 30px;">
+                        <button type="submit" class="btn waves-effect waves-light indigo darken-2 btn-large">
+                            <i class="material-icons left">login</i>
+                            Ingresar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const claveInput = document.getElementById('clave');
+            const toggleIcon = document.getElementById('togglePassword');
+            
+            if (claveInput.type === 'password') {
+                claveInput.type = 'text';
+                toggleIcon.textContent = 'visibility';
+            } else {
+                claveInput.type = 'password';
+                toggleIcon.textContent = 'visibility_off';
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const usuario = document.getElementById('usuario').value;
+            const clave = document.getElementById('clave').value;
+            
+            fetch('/Login/Ingresar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `usuario=${encodeURIComponent(usuario)}&clave=${encodeURIComponent(clave)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/Home/Index';
+                } else {
+                    document.getElementById('mensaje-error').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('mensaje-error').style.display = 'none';
+                    }, 5000);
+                }
+            })
+            .catch(error => {                
+                document.getElementById('mensaje-error').style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>

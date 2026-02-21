@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col s12">
+            <div class="card-panel hoverable center-align">
+                <i class="material-icons large indigo-text text-darken-2">dashboard</i>
+                <h4 class="indigo-text text-darken-2">Bienvenido al Sistema de Gestión de Usuarios</h4>
+                <p class="flow-text grey-text text-darken-1">Seleccione una opción del menú superior para comenzar.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col s12 m6 l4">
+            <div class="card hoverable">
+                <div class="card-content center-align">
+                    <i class="material-icons large indigo-text">person_add</i>
+                    <span class="card-title">Alta de Usuarios</span>
+                    <p>Crear nuevos usuarios en el sistema</p>
+                </div>
+                <div class="card-action center-align">
+                    <a asp-controller="Usuarios" asp-action="Alta" class="btn waves-effect waves-light indigo darken-2">Ir a Alta</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+            <div class="card hoverable">
+                <div class="card-content center-align">
+                    <i class="material-icons large orange-text">edit</i>
+                    <span class="card-title">Modificar Usuarios</span>
+                    <p>Editar información de usuarios existentes</p>
+                </div>
+                <div class="card-action center-align">
+                    <a asp-controller="Usuarios" asp-action="Modificar" class="btn waves-effect waves-light orange darken-2">Ir a Modificar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+            <div class="card hoverable">
+                <div class="card-content center-align">
+                    <i class="material-icons large teal-text">list</i>
+                    <span class="card-title">Listar Usuarios</span>
+                    <p>Ver y buscar todos los usuarios</p>
+                </div>
+                <div class="card-action center-align">
+                    <a asp-controller="Usuarios" asp-action="Listar" class="btn waves-effect waves-light teal darken-2">Ir a Listar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+            <div class="card hoverable">
+                <div class="card-content center-align">
+                    <i class="material-icons large red-text">person_remove</i>
+                    <span class="card-title">Baja de Usuarios</span>
+                    <p>Deshabilitar usuarios del sistema</p>
+                </div>
+                <div class="card-action center-align">
+                    <a asp-controller="Usuarios" asp-action="Baja" class="btn waves-effect waves-light red darken-2">Ir a Baja</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col s12 m6 l4">
+            <div class="card hoverable">
+                <div class="card-content center-align">
+                    <i class="material-icons large purple-text">vpn_key</i>
+                    <span class="card-title">Blanquear Clave</span>
+                    <p>Resetear contraseñas de usuarios</p>
+                </div>
+                <div class="card-action center-align">
+                    <a asp-controller="Usuarios" asp-action="BlanquearClave" class="btn waves-effect waves-light purple darken-2">Ir a Blanquear</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

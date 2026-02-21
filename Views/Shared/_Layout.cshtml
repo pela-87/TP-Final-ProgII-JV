@@ -1,0 +1,73 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestión de Usuarios</title>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="~/css/estilos.css" />
+</head>
+<body>
+    @if (Context.Session.GetString("Usuario") != null)
+    {
+        <div class="header-image-container">
+            <img src="~/Img/unica_blanco_brillo.png" alt="Logo" class="login-logo" />                       
+        </div>
+
+        <nav class="nav-extended">
+            <div class="nav-wrapper">
+                <div class="container">
+                    <ul id="nav-mobile" class="left hide-on-med-and-down">
+                        <li><a asp-controller="Usuarios" asp-action="Alta"><i class="material-icons left">person_add</i>Alta</a></li>
+                        <li><a asp-controller="Usuarios" asp-action="Baja"><i class="material-icons left">person_remove</i>Baja</a></li>
+                        <li><a asp-controller="Usuarios" asp-action="Modificar"><i class="material-icons left">edit</i>Modificar</a></li>
+                        <li><a asp-controller="Usuarios" asp-action="BlanquearClave"><i class="material-icons left">vpn_key</i>Blanquear Clave</a></li>
+                        <li><a asp-controller="Usuarios" asp-action="Listar"><i class="material-icons left">list</i>Listar</a></li>
+                    </ul>
+                    
+                    <ul class="right">
+                        <li><a class="dropdown-trigger" href="#!" data-target="dropdown-user">
+                            <i class="material-icons left">account_circle</i>
+                            @Context.Session.GetString("Usuario")
+                            <i class="material-icons right">arrow_drop_down</i>
+                        </a></li>
+                    </ul>
+                    
+                    <a href="#" data-target="mobile-menu" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+                </div>
+            </div>
+        </nav>
+
+        <ul id="dropdown-user" class="dropdown-content">
+            <li><a asp-controller="Login" asp-action="CerrarSesion"><i class="material-icons left">exit_to_app</i>Cerrar Sesión</a></li>
+        </ul>
+
+        <ul class="sidenav" id="mobile-menu">
+            <li><div class="user-view">
+                <div class="background indigo darken-2"></div>
+                <a><i class="material-icons white-text">account_circle</i></a>
+                <a><span class="white-text name">@Context.Session.GetString("Usuario")</span></a>
+            </div></li>
+            <li><a asp-controller="Usuarios" asp-action="Alta"><i class="material-icons">person_add</i>Alta</a></li>
+            <li><a asp-controller="Usuarios" asp-action="Baja"><i class="material-icons">person_remove</i>Baja</a></li>
+            <li><a asp-controller="Usuarios" asp-action="Modificar"><i class="material-icons">edit</i>Modificar</a></li>
+            <li><a asp-controller="Usuarios" asp-action="BlanquearClave"><i class="material-icons">vpn_key</i>Blanquear Clave</a></li>
+            <li><a asp-controller="Usuarios" asp-action="Listar"><i class="material-icons">list</i>Listar</a></li>
+            <li><div class="divider"></div></li>
+            <li><a asp-controller="Login" asp-action="CerrarSesion"><i class="material-icons">exit_to_app</i>Cerrar Sesión</a></li>
+        </ul>
+    }
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/js/funciones.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

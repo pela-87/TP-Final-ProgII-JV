@@ -1,0 +1,72 @@
+@model List<string>
+@{
+    ViewData["Title"] = "Blanquear Clave";
+}
+
+<div class="container" style="margin-top: 40px;">
+    <div class="row">
+        <div class="col s12 m8 offset-m2 l6 offset-l3">
+            <div class="card">
+                <div class="card-content">
+                    <span class="card-title orange-text text-darken-2">
+                        <i class="material-icons left">vpn_key</i>
+                        Blanquear Clave de Usuario
+                    </span>
+                    
+                    <div class="row selectOpcioness" style="margin-top: 30px;">
+                        <div class="input-field col s12">
+                            <i class="material-icons prefix purple-text">account_circle</i>
+                            <select id="selectUsuario">
+                                <option value="">-- Seleccione un usuario --</option>
+                                @foreach(var usuario in Model)
+                                {
+                                    <option value="@usuario">@usuario</option>
+                                }
+                            </select>
+                            <label>Seleccione Usuario</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col s12 center-align">
+                            <button id="btnBlanquear" class="btn waves-effect waves-light orange darken-2 btn-large" disabled>
+                                <i class="material-icons left">lock_reset</i>Blanquear Contraseña
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top: 20px;">
+                        <div class="col s12">
+                            <div class="card-info">
+                                <i class="material-icons">info</i>
+                                <span>
+                                    <strong>Información:</strong> Esta acción establecerá la contraseña como nula.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Utils.initSelects();
+        });
+
+        document.getElementById('selectUsuario').addEventListener('change', function() {
+            document.getElementById('btnBlanquear').disabled = !this.value;
+        });
+
+        document.getElementById('btnBlanquear').addEventListener('click', function() {
+            const login = document.getElementById('selectUsuario').value;
+
+            if (!login) return;
+
+            Usuarios.blanquearClave(login);
+        });
+    </script>
+}
